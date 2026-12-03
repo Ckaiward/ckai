@@ -617,6 +617,67 @@
             gap: 10px;
         }
 
+        .archive-nodes {
+            align-items: stretch;
+            gap: 20px;
+        }
+
+        .archive-group {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .archive-group-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .archive-group-cards .channel-card-scroll {
+            flex: 1 1 200px;
+            min-width: 0;
+            max-width: none;
+        }
+
+        .archive-group-btn {
+            align-self: center;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .archive-divider {
+            flex: 0 0 2px;
+            position: relative;
+            background: linear-gradient(to bottom, transparent, var(--accent-glitch) 20%, var(--accent-glitch) 80%, transparent);
+            opacity: 0.7;
+        }
+
+        .archive-divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: var(--bg-dark);
+            border: 2px solid var(--accent-glitch);
+            transform: translate(-50%, -50%) rotate(45deg);
+            box-shadow: 0 0 8px rgba(0, 255, 102, 0.5);
+        }
+
+        @media (max-width: 1100px) {
+            .archive-divider {
+                flex: 0 0 2px;
+                width: auto;
+                background: linear-gradient(to right, transparent, var(--accent-glitch) 20%, var(--accent-glitch) 80%, transparent);
+                margin: 6px 0;
+            }
+        }
+
         .channel-card-tag {
             font-size: 12px;
             color: var(--accent-glitch);
@@ -1526,7 +1587,7 @@
 
             <div class="patreon-content-grid">
                 <div class="patreon-desc">
-                    <p>Tu peux soutenir directement l'ensemble de mes projets (CKAI, C'est le C, Grosse Galère).</p>
+                    <p>Tu peux soutenir directement l'ensemble de mes projets.</p>
                     <div class="patreon-perks">
                         <div>&gt; <span>Avantage 01:</span> Ton pseudo écrit à la fin de chacune de mes vidéos</div>
                         <div>&gt; <span>Avantage 02:</span> Accès aux coulisses / retours de mes vidéos</div>
@@ -1547,49 +1608,52 @@
         </div>
 
         <div class="other-channels-section">
-            <div class="section-header">&gt; EXTERNAL_NODES // AUTRES CHAÎNES</div>
-            
-            <div class="external-nodes-container">
-                <div class="carousel-track">
-                    <div class="channel-card-scroll">
-                        <div class="channel-card-tag" style="color: var(--accent-glitch);">C'est le C</div>
-                        <a href="https://youtu.be/weCXQZtYVUk?si=y3z6UDodT8NEd_Zs" target="_blank" class="mini-video-link">
-                            <img src="https://i.ibb.co/ym256h4S/SHADOW-MEUUN-MEUN-MEUUUN.jpg" class="mini-video-thumb" alt="">
-                            <div class="mini-video-title">Le jeu le plus MALSAIN de la Nintendo 64</div>
-                        </a>
-                    </div>
+            <div class="section-header">&gt; ARCHIVES_NODES // CHAÎNES D'ARCHIVES</div>
 
-                    <div class="channel-card-scroll">
-                        <div class="channel-card-tag" style="color: var(--accent-glitch);">C'est le C</div>
-                        <a href="https://youtu.be/BNOc9XchjRE" target="_blank" class="mini-video-link">
-                            <img src="https://img.youtube.com/vi/BNOc9XchjRE/hqdefault.jpg" class="mini-video-thumb" alt="">
-                            <div class="mini-video-title">Fire Emblem (GBA) est INDÉMODABLE</div>
+            <div class="external-nodes-container archive-nodes">
+                <div class="archive-group">
+                    <div class="archive-group-cards">
+                        <div class="channel-card-scroll">
+                        <div class="channel-card-tag" style="color: var(--accent-glitch);">CKAI:STREAM</div>
+                        <a href="https://youtu.be/u_AodT83ZNk?si=8t7L9virwg8R1cHi" target="_blank" rel="noopener" class="mini-video-link">
+                            <img src="https://img.youtube.com/vi/u_AodT83ZNk/hqdefault.jpg" class="mini-video-thumb" alt="" loading="lazy">
+                            <div class="mini-video-title">J'ai rejoué à Amnesia: The Dark Descent 10 ans plus tard (jeu complet)</div>
                         </a>
                     </div>
-
-                    <div class="channel-card-scroll">
-                        <div class="channel-card-tag" style="color: var(--accent-alert);">Grosse Galère</div>
-                        <a href="https://youtu.be/sMU200R94BE" target="_blank" class="mini-video-link">
-                            <img src="https://img.youtube.com/vi/sMU200R94BE/hqdefault.jpg" class="mini-video-thumb" alt="">
-                            <div class="mini-video-title">Le mangaka qui m'a fait aimer l'horreur</div>
+                        <div class="channel-card-scroll">
+                        <div class="channel-card-tag" style="color: var(--accent-glitch);">CKAI:STREAM</div>
+                        <a href="https://youtu.be/nYddLS9C_1Y?si=Oef2zrqimyIdoyxben" target="_blank" rel="noopener" class="mini-video-link">
+                            <img src="https://img.youtube.com/vi/nYddLS9C_1Y/hqdefault.jpg" class="mini-video-thumb" alt="" loading="lazy">
+                            <div class="mini-video-title">OPENING 4 POKÉMON 30TH ANNIVERSARY ITEMS</div>
                         </a>
                     </div>
-
-                    <div class="channel-card-scroll">
-                        <div class="channel-card-tag" style="color: var(--accent-alert);">Grosse Galère</div>
-                        <a href="https://youtu.be/dbnNkeh6ciw" target="_blank" class="mini-video-link">
-                            <img src="https://img.youtube.com/vi/dbnNkeh6ciw/hqdefault.jpg" class="mini-video-thumb" alt="">
-                            <div class="mini-video-title">L'histoire des $UICIDEBOYS</div>
-                        </a>
                     </div>
+                    <a href="https://www.youtube.com/@CkaiStreamet" target="_blank" rel="noopener" class="channel-action-btn archive-group-btn">
+                        &gt; Aller sur CKAI:STREAM
+                    </a>
                 </div>
 
-                <div class="channel-buttons-column">
-                    <a href="https://www.youtube.com/@clevraickai" target="_blank" class="channel-action-btn">
-                        &gt; Aller sur C'est le C
-                    </a>
-                    <a href="https://www.youtube.com/@Grossegal%C3%A8reckai" target="_blank" class="channel-action-btn">
-                        &gt; Aller sur Grosse Galère
+                <div class="archive-divider" aria-hidden="true"></div>
+
+                <div class="archive-group">
+                    <div class="archive-group-cards">
+                        <div class="channel-card-scroll">
+                        <div class="channel-card-tag" style="color: var(--accent-glitch);">CKAI:VOD XXL</div>
+                        <a href="https://youtu.be/Nfk89yug9xw?si=FViehZd434Kyb9gI" target="_blank" rel="noopener" class="mini-video-link">
+                            <img src="https://img.youtube.com/vi/Nfk89yug9xw/hqdefault.jpg" class="mini-video-thumb" alt="" loading="lazy">
+                            <div class="mini-video-title">[08/10/2026] En plein marathon KH... le pire film.</div>
+                        </a>
+                    </div>
+                        <div class="channel-card-scroll">
+                        <div class="channel-card-tag" style="color: var(--accent-glitch);">CKAI:VOD XXL</div>
+                        <a href="https://youtu.be/B9gQNqSMQ3w?si=4pisB57R36bOMRRO" target="_blank" rel="noopener" class="mini-video-link">
+                            <img src="https://img.youtube.com/vi/B9gQNqSMQ3w/hqdefault.jpg" class="mini-video-thumb" alt="" loading="lazy">
+                            <div class="mini-video-title">[23/07/2025] ON PARLE ET JE REACT A DES TRUCS</div>
+                        </a>
+                    </div>
+                    </div>
+                    <a href="https://www.youtube.com/@ckaiVODXXL" target="_blank" rel="noopener" class="channel-action-btn archive-group-btn">
+                        &gt; Aller sur CKAI:VOD XXL
                     </a>
                 </div>
             </div>
@@ -1947,27 +2011,7 @@
                     <div class="link-item-arrow">&gt;</div>
                 </a>
 
-                <a href="https://www.youtube.com/@clevraickai" target="_blank" class="vertical-link-item">
-                    <div class="link-item-left">
-                        <svg class="link-item-icon" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
-                        <div class="link-item-texts">
-                            <div class="link-item-name">C'est le C</div>
-                            <div class="link-item-desc">Seconde chaîne YouTube dédiée aux projets annexes</div>
-                        </div>
-                    </div>
-                    <div class="link-item-arrow">&gt;</div>
-                </a>
 
-                <a href="https://www.youtube.com/@Grossegal%C3%A8reckai" target="_blank" class="vertical-link-item">
-                    <div class="link-item-left">
-                        <svg class="link-item-icon" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
-                        <div class="link-item-texts">
-                            <div class="link-item-name">Grosse Galère</div>
-                            <div class="link-item-desc">Chaîne alternative orientée mangas, musique, etc.</div>
-                        </div>
-                    </div>
-                    <div class="link-item-arrow">&gt;</div>
-                </a>
             </div>
 
             <div class="link-category-group">
@@ -2093,8 +2137,6 @@
     <footer class="site-footer">
         <span>© Ckai</span>
         <a href="https://www.twitch.tv/ckai" target="_blank" rel="noopener">Twitch</a>
-        <a href="https://www.youtube.com/@clevraickai" target="_blank" rel="noopener">C’est le C</a>
-        <a href="https://www.youtube.com/@Grossegal%C3%A8reckai" target="_blank" rel="noopener">Grosse Galère</a>
         <a href="#" onclick="openLegalModal();return false">Confidentialité</a>
     </footer>
 
@@ -3877,7 +3919,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 const IDEAS_ADMIN_UIDS = [
   "3dYGvad71JSCUKVhCAu6RrQ3Imo2", // compte Ckai
 ];
-const CHANNELS = ["Ckai", "C'est le C", "Grosse Galère"];
+const CHANNELS = ["Ckai"];
 const STAT = { open: "OUVERT", retained: "RETENU", planned: "PLANIFIÉ", done: "FAIT" };
 const PUBLIC = ["open", "retained", "planned", "done"];
 
@@ -3892,7 +3934,7 @@ const say = (kind, m) => { const el = $("#idea-box-" + kind + " .idea-msg"); if 
 function renderForm(kind) {
   const el = $("#idea-box-" + kind + " .idea-form"); if (!el) return;
   if (!user) { el.innerHTML = '<button type="button" class="idea-btn" data-act="login">[SE CONNECTER POUR PROPOSER OU VOTER]</button>'; return; }
-  const ch = kind === "video" ? '<label>Chaîne concernée<select name="channel">' + CHANNELS.map(c => "<option>" + esc(c) + "</option>").join("") + "</select></label>" : "";
+  const ch = kind === "video" && CHANNELS.length > 1 ? '<label>Chaîne concernée<select name="channel">' + CHANNELS.map(c => "<option>" + esc(c) + "</option>").join("") + "</select></label>" : "";
   el.innerHTML = '<form data-kind="' + kind + '" autocomplete="off">' + ch +
     "<label>" + (kind === "video" ? "Ton idée de vidéo" : "Le jeu à streamer") + '<input name="title" minlength="3" maxlength="80" required></label>' +
     '<label>Pourquoi ce serait bien ? (10 à 300 caractères)<textarea name="why" rows="3" minlength="10" maxlength="300" required></textarea></label>' +
@@ -3937,7 +3979,7 @@ document.addEventListener("submit", async e => {
   if (title.length < 3 || why.length < 10) { say(kind, "Titre (3 caractères min.) et explication (10 caractères min.) requis."); return; }
   try {
     const av = await myThumb();
-    await addDoc(collection(db, "ideas"), { ...(av ? { avatar: av } : {}), kind, channel: kind === "video" ? fd.get("channel") : "", title, why, uid: user.uid, name: user.displayName || "Anonyme", status: "open", votes: 0, voters: [], ts: Date.now() });
+    await addDoc(collection(db, "ideas"), { ...(av ? { avatar: av } : {}), kind, channel: kind === "video" ? (fd.get("channel") || CHANNELS[0]) : "", title, why, uid: user.uid, name: user.displayName || "Anonyme", status: "open", votes: 0, voters: [], ts: Date.now() });
     f.reset(); say(kind, "Idée publiée : tout le monde peut maintenant voter pour elle."); load();
   } catch (err) { console.error(err); say(kind, "Envoi impossible (" + (err.code || err.message) + ") : vérifiez les règles Firestore."); }
 });
