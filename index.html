@@ -1935,8 +1935,13 @@
                 
                 <div class="points-card-title">Turok</div>
                 <div class="points-card-user">par <span>WeshSen</span></div>
-            </div><div class="points-card-compact ">
+            </div><div class="points-card-compact completed">
                 
+                <div class="completed-overlay">
+                    <span class="completed-x">✕</span>
+                    <span class="completed-text">COMPLETED</span>
+                </div>
+            
                 <div class="points-card-title">METAL GEAR SOLID</div>
                 <div class="points-card-user">par <span>Grayfox</span></div>
             </div><div class="points-card-compact completed">
@@ -1965,6 +1970,34 @@
                 
                 <div class="points-card-title">Gravity Circuit</div>
                 <div class="points-card-user">par <span>sparkcops</span></div>
+            </div><div class="points-card-compact ">
+                
+                <div class="points-card-title">Vandal Hearts</div>
+                <div class="points-card-user">par <span>Skunksx</span></div>
+            </div><div class="points-card-compact ">
+                
+                <div class="points-card-title">Godzilla All Monster Melee</div>
+                <div class="points-card-user">par <span>Kirochii</span></div>
+            </div><div class="points-card-compact ">
+                
+                <div class="points-card-title">Jojo All Star Battle R</div>
+                <div class="points-card-user">par <span>Cakitupi</span></div>
+            </div><div class="points-card-compact ">
+                
+                <div class="points-card-title">White Knight Chronicles</div>
+                <div class="points-card-user">par <span>Sen</span></div>
+            </div><div class="points-card-compact ">
+                
+                <div class="points-card-title">Unmetal</div>
+                <div class="points-card-user">par <span>sparkcops</span></div>
+            </div><div class="points-card-compact ">
+                
+                <div class="points-card-title">Oneshot</div>
+                <div class="points-card-user">par <span>Zenthyr</span></div>
+            </div><div class="points-card-compact ">
+                
+                <div class="points-card-title">Baten Kaitos</div>
+                <div class="points-card-user">par <span>Kuriido</span></div>
             </div></div>
         </div>
 
@@ -2478,12 +2511,19 @@
         { id: 'p3', title: 'CRASH BANDICOOT 4', user: 'LettWave', completed: false },
         { id: 'p4', title: 'Shadowman Remaster', user: 'WeshSen', completed: true },
         { id: 'p5', title: 'Turok', user: 'WeshSen', completed: false },
-        { id: 'p6', title: 'METAL GEAR SOLID', user: 'Grayfox', completed: false },
+        { id: 'p6', title: 'METAL GEAR SOLID', user: 'Grayfox', completed: true },
         { id: 'p7', title: 'MAX PAYNE 3', user: 'Skunksx', completed: true },
         { id: 'p8', title: 'Splinter Cell Chaos Theory', user: 'Coldacity', completed: true },
         { id: 'p9', title: 'GOTCHA FORCE (GC)', user: 'Kirochi', completed: false },
         { id: 'p10', title: 'DRAGON QUEST I & II HD', user: 'Gon_la_chèvre', completed: false },
         { id: 'p11', title: 'Gravity Circuit', user: 'sparkcops', completed: false },
+        { id: 'p12', title: 'Vandal Hearts', user: 'Skunksx', completed: false },
+        { id: 'p13', title: 'Godzilla All Monster Melee', user: 'Kirochii', completed: false },
+        { id: 'p14', title: 'Jojo All Star Battle R', user: 'Cakitupi', completed: false },
+        { id: 'p15', title: 'White Knight Chronicles', user: 'Sen', completed: false },
+        { id: 'p16', title: 'Unmetal', user: 'sparkcops', completed: false },
+        { id: 'p17', title: 'Oneshot', user: 'Zenthyr', completed: false },
+        { id: 'p18', title: 'Baten Kaitos', user: 'Kuriido', completed: false },
     ];
 
     let channelPointsGames = [];
@@ -2499,8 +2539,15 @@
             } else {
                 channelPointsGames = [];
                 pointsSnap.forEach(d => channelPointsGames.push({ id: d.id, ...d.data() }));
-                if (!channelPointsGames.some(g => (g.title || '').toLowerCase() === 'gravity circuit')) {
-                    channelPointsGames.push({ id: 'p11', title: 'Gravity Circuit', user: 'sparkcops', completed: false });
+                for (const ig of initialPointsGames) {
+                    const found = channelPointsGames.find(g => (g.title || '').toLowerCase() === ig.title.toLowerCase());
+                    if (!found) {
+                        channelPointsGames.push({ ...ig });
+                        try { await setDoc(doc(db, "channelPointsGames", ig.id), ig); } catch (err) { console.warn(err); }
+                    } else if (ig.title === 'METAL GEAR SOLID' && !found.completed) {
+                        found.completed = true;
+                        try { await setDoc(doc(db, "channelPointsGames", found.id), { ...found }); } catch (err) { console.warn(err); }
+                    }
                 }
             }
 
@@ -2557,12 +2604,19 @@
                 { title: 'CRASH BANDICOOT 4', user: 'LettWave', completed: false },
                 { title: 'Shadowman Remaster', user: 'WeshSen', completed: true },
                 { title: 'Turok', user: 'WeshSen', completed: false },
-                { title: 'METAL GEAR SOLID', user: 'Grayfox', completed: false },
+                { title: 'METAL GEAR SOLID', user: 'Grayfox', completed: true },
                 { title: 'MAX PAYNE 3', user: 'Skunksx', completed: true },
                 { title: 'Splinter Cell Chaos Theory', user: 'Coldacity', completed: true },
                 { title: 'GOTCHA FORCE (GC)', user: 'Kirochi', completed: false },
                 { title: 'DRAGON QUEST I & II HD', user: 'Gon_la_chèvre', completed: false },
-                { title: 'Gravity Circuit', user: 'sparkcops', completed: false }
+                { title: 'Gravity Circuit', user: 'sparkcops', completed: false },
+                { title: 'Vandal Hearts', user: 'Skunksx', completed: false },
+                { title: 'Godzilla All Monster Melee', user: 'Kirochii', completed: false },
+                { title: 'Jojo All Star Battle R', user: 'Cakitupi', completed: false },
+                { title: 'White Knight Chronicles', user: 'Sen', completed: false },
+                { title: 'Unmetal', user: 'sparkcops', completed: false },
+                { title: 'Oneshot', user: 'Zenthyr', completed: false },
+                { title: 'Baten Kaitos', user: 'Kuriido', completed: false }
             ];
             games.forEach(function (g) {
                 var card = document.createElement('div');
