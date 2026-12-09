@@ -382,6 +382,16 @@
             object-fit: cover;
         }
 
+
+        .yt-stats {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+        .yt-stats:empty { display: none; }
+        .yt-stats .yt-sep { margin: 0 6px; opacity: 0.5; }
+
         .rec-title {
             font-size: 13px;
             color: var(--text-main);
@@ -1507,9 +1517,10 @@
             <div class="left-column-group">
                 <div class="main-player-box">
                     <div class="video-embed-container">
-                        <iframe src="https://youtu.be/Hx3mJy38qdM" allowfullscreen=""></iframe>
+                        <iframe src="https://www.youtube.com/embed/Hx3mJy38qdM" title="Dernière vidéo CKAI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
                     </div>
                     <div class="main-video-title">Dernière Vidéo CKAI</div>
+                    <div class="yt-stats" data-yt-id="Hx3mJy38qdM"></div>
                 </div>
 
                 <div class="upcoming-videos-subtitle">&gt; PROCHAINES VIDÉOS PRÉVUES</div>
@@ -1554,6 +1565,7 @@
                         <img src="https://img.youtube.com/vi/uzXsah-SJmY/hqdefault.jpg" alt="">
                     </div>
                     <div class="rec-title">Le meilleur jeu dont PERSONNE ne parle</div>
+                    <div class="yt-stats" data-yt-id="uzXsah-SJmY"></div>
                 </a>
 
                 <a href="https://youtu.be/Hs4M52a5cS8" target="_blank" class="rec-card">
@@ -1561,6 +1573,7 @@
                         <img src="https://img.youtube.com/vi/Hs4M52a5cS8/hqdefault.jpg" alt="">
                     </div>
                     <div class="rec-title">Quand le vrai jeu commence après la fin</div>
+                    <div class="yt-stats" data-yt-id="Hs4M52a5cS8"></div>
                 </a>
 
                 <a href="https://youtu.be/thClXFZ17Pk?si=myMIwBu9FvAXxEfI" target="_blank" class="rec-card">
@@ -1568,6 +1581,7 @@
                         <img src="https://i.ibb.co/Q3PhWqQ1/maxresdefault.jpg" alt="">
                     </div>
                     <div class="rec-title">3 Jours pour comprendre Fear &amp; Hunger 2</div>
+                    <div class="yt-stats" data-yt-id="thClXFZ17Pk"></div>
                 </a>
             </div>
         </div>
@@ -4706,4 +4720,45 @@ if (auth) {
 
 
 
+
+<script>
+/* ===== STATS YOUTUBE (vues + date de sortie) =====
+   Valeurs manuelles de secours : renseigne views (nombre) et date ('AAAA-MM-JJ') si tu n'utilises pas l'API.
+   Pour une mise à jour automatique : colle une clé YouTube Data API v3 dans YT_API_KEY. */
+(function () {
+    var YT_API_KEY = '';
+    var MANUAL = {
+        'Hx3mJy38qdM': { views: null, date: null },
+        'uzXsah-SJmY': { views: null, date: null },
+        'Hs4M52a5cS8': { views: null, date: null },
+        'thClXFZ17Pk': { views: null, date: null }
+    };
+    function fmtViews(n) {
+        return Number(n).toLocaleString('fr-FR') + ' vues';
+    }
+    function fmtDate(d) {
+        var dt = new Date(d);
+        if (isNaN(dt)) return '';
+        return dt.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+    function render(id, views, date) {
+        document.querySelectorAll('.yt-stats[data-yt-id="' + id + '"]').forEach(function (el) {
+            var parts = [];
+            if (views != null && views !== '') parts.push(fmtViews(views));
+            if (date) { var f = fmtDate(date); if (f) parts.push(f); }
+            el.innerHTML = parts.join('<span class="yt-sep">•</span>');
+        });
+    }
+    Object.keys(MANUAL).forEach(function (id) { render(id, MANUAL[id].views, MANUAL[id].date); });
+    if (!YT_API_KEY) return;
+    fetch('https://www.googleapis.com/youtube/v3/videos?part=statistics,snippet&id=' + Object.keys(MANUAL).join(',') + '&key=' + encodeURIComponent(YT_API_KEY))
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+            (d.items || []).forEach(function (v) {
+                render(v.id, v.statistics && v.statistics.viewCount, v.snippet && v.snippet.publishedAt);
+            });
+        })
+        .catch(function (e) { console.warn('Stats YouTube indisponibles', e); });
+})();
+</script>
 </body></html>
