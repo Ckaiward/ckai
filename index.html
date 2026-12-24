@@ -1022,6 +1022,13 @@
             50% { box-shadow: 0 0 28px 8px rgba(0, 255, 102, 0.95); }
         }
 
+        /* ===== JEU SANS VIDÉO : contour rouge automatique tant que le lien ne commence pas par http ===== */
+        .game-card-square:not([href^="http"]) { cursor: default; }
+        .game-card-square:not([href^="http"]):hover { transform: none; box-shadow: none; }
+        .game-card-square:not([href^="http"]):hover .game-card-title { color: #fff; }
+        .game-legend { display: flex; align-items: center; gap: 7px; margin-top: 4px; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--text-muted); }
+        .game-legend i { width: 11px; height: 11px; border: 1px solid var(--accent-alert); }
+
         /* ===== GOTY ===== */
         .game-card-square.goty {
             border: 2px solid var(--accent-gold);
@@ -1046,6 +1053,7 @@
             0%, 60% { left: -60%; }
             100% { left: 130%; }
         }
+        .game-card-square:not([href^="http"]), .game-card-square:not([href^="http"]):hover { border-color: color-mix(in srgb, var(--accent-alert) 70%, transparent); }
         .goty-badge {
             position: absolute;
             top: 8px; right: 8px;
@@ -1769,6 +1777,7 @@
             <div style="font-family: 'VT323', monospace; font-size: 24px; color: var(--accent-glitch);">
                 [&gt;] JEUX JOUÉS EN STREAM EN 2026
             </div>
+            <div class="game-legend"><i aria-hidden="true"></i>rouge = pas encore de vidéo</div>
             
             <div class="game-grid">
                 <a href="https://www.youtube.com/watch?v=QyPCW9CUkhE&amp;list=PLeaKN15x3GXIFGhljOHJuPhi2ss-bmll-" target="_blank" class="game-card-square">
@@ -1786,7 +1795,7 @@
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Crash Bandicoot N. Sane Trilogy</div>
                 </a>
-                <a href="https://youtu.be/2IYR3lxbR5A?si=QrQa3RY3LBw1qwym" target="_blank" class="game-card-square">
+                <a href="LIEN VOD" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/r2wftb9N/FF7-rebirth.jpg" alt="FF7 Rebirth" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">FF7 Rebirth</div>
@@ -1871,13 +1880,11 @@
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">METAL GEAR SOLID</div>
                 </a>
-                  </a>
                    <a href="LIEN VOD" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/xShrLMtB/MGS-2.jpg" alt="METAL GEAR SOLID 2: SONS OF LIBERTY" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">METAL GEAR SOLID 2: SONS OF LIBERTY</div>
                 </a>
-                  </a>
                    <a href="LIEN VOD" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/4wpZgpBR/MGS-3.jpg" alt="METAL GEAR SOLID 3: SNAKE EATER" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
@@ -1891,7 +1898,7 @@
                   <a href="LIEN VIDEO MH TRI" target="_blank" class="game-card-square">
                     <img src="MH TRI IMAGE LIEN" alt="mh tri" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
-                    <div class="game-card-title">MONSTER HUNTER TRIdiv>
+                    <div class="game-card-title">MONSTER HUNTER TRI</div>
                 </a>
                 <a href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/JRky9Wfw/morrowind.jpg" alt="Morrowind" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
@@ -2723,6 +2730,12 @@
         setInterval(checkLive, CHECK_EVERY_MS);
     })();
 
+    /* ===== JEUX SANS VIDÉO : tant que le lien n'est pas une vraie adresse, la vignette n'est pas cliquable ===== */
+    document.querySelectorAll('.game-card-square:not([href^="http"])').forEach(c => {
+        c.removeAttribute('href');
+        c.title = 'Pas encore de vidéo';
+    });
+
     /* ===== RECHERCHE DE JEUX (archives / playlists) ===== */
     (function () {
         const input = document.getElementById('gameSearchInput');
@@ -3356,7 +3369,7 @@ const GRIDS = [
 ["SQUALL","Héros à la gunblade de Final Fantasy VIII",4,20,"H"],
 ["KUMA","Ours combattant de Tekken",13,22,"V"]
 ]},
-{ id:"CG4", title:"Culture Gaming #4", icon:"🧩", words:[
+{ id:"CG4b", title:"Culture Gaming #4", icon:"🧩", words:[
 ["WYLL","Occultiste au pacte avec un démon",16,17,"V"],
 ["GIVRALI","Évolution Glace d'Évoli",8,1,"H"],
 ["ARTORIAS","Chevalier abyssal de Dark Souls",12,5,"H"],
@@ -3814,6 +3827,14 @@ async function loadProg(){
   if(!db||!S.user)return;
   try{const s=await getDoc(doc(db,"crosswordProgress",S.user.uid));if(s.exists())S.prog=s.data().results||{}}
   catch(e){console.error(e);S.loadErr=e.code||e.message}
+  await splitCG4();
+}
+/* Les grilles n°16 et n°17 partageaient l'identifiant "CG4". Un ancien résultat qui a la taille de la n°17 est rangé sous "CG4b". */
+async function splitCG4(){
+  const old=S.prog.CG4,size=id=>build(GRIDS.findIndex(g=>g.id===id)).keys.length;
+  if(!old||S.prog.CG4b||(old.fill||"").length!==size("CG4b"))return;
+  S.prog.CG4b=old;delete S.prog.CG4;
+  try{await updateDoc(doc(db,"crosswordProgress",S.user.uid),{"results.CG4b":old,"results.CG4":deleteField()})}catch(e){console.error(e)}
 }
 async function save(gid){
   if(S.admin||!S.user||!db)return true;
