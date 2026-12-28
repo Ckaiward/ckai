@@ -1069,6 +1069,16 @@
             box-shadow: 0 0 8px rgba(255, 204, 0, 0.8);
         }
 
+        /* ===== JEUX PAR ANNÉE (menus déroulants) ===== */
+        .year-block > summary { display: block; cursor: pointer; font-family: 'VT323', monospace; font-size: 24px; color: var(--accent-glitch); }
+        .year-block > summary::-webkit-details-marker { display: none; }
+        .year-block > summary:hover { color: var(--text-main); }
+        .year-block > summary:focus-visible { outline: 2px solid var(--accent-glitch); outline-offset: 4px; }
+        .year-mark { display: inline-block; transition: transform .15s; }
+        .year-block[open] .year-mark { transform: rotate(90deg); }
+        .year-count { font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+        .year-block .game-grid:not(:has(.game-card-square))::before { content: "Aucun jeu dans la liste pour le moment."; grid-column: 1 / -1; color: var(--text-muted); font-size: 14px; }
+
         .upcoming-header-bar {
             display: flex;
             justify-content: space-between;
@@ -1773,10 +1783,51 @@
             <ul id="gameSearchList" class="game-search-list" role="listbox"></ul>
         </div>
         
-        <div class="single-category-block">
-            <div style="font-family: 'VT323', monospace; font-size: 24px; color: var(--accent-glitch);">
-                [&gt;] JEUX JOUÉS EN STREAM EN 2026
+        <!-- JEUX PAR ANNÉE : l'année en cours s'ouvre toute seule (2027 dès le 1er janvier 2027) -->
+        <!-- ===== 2025 ===== -->
+        <details class="single-category-block year-block" data-year="2025">
+            <summary>[<span class="year-mark" aria-hidden="true">&gt;</span>] JEUX JOUÉS EN STREAM EN 2025 <span class="year-count"></span></summary>
+            <div class="game-legend"><i aria-hidden="true"></i>rouge = pas encore de vidéo</div>
+
+            <div class="game-grid">
+                <!-- MODÈLE : copie ce bloc hors du commentaire pour chaque jeu de 2025
+                <a href="LIEN VOD" target="_blank" class="game-card-square">
+                    <img src="LIEN IMAGE" alt="NOM DU JEU" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+                    <div class="game-card-overlay"></div>
+                    <div class="game-card-title">NOM DU JEU</div>
+                </a>
+                -->
+                <a href="LIEN VOD" target="_blank" class="game-card-square">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/1030300/header.jpg" alt="Hollow Knight: Silksong" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+                    <div class="game-card-overlay"></div>
+                    <div class="game-card-title">Hollow Knight: Silksong</div>
+                </a>
+                <a href="LIEN VOD" target="_blank" class="game-card-square">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/1627720/header.jpg" alt="Lies of P" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+                    <div class="game-card-overlay"></div>
+                    <div class="game-card-title">Lies of P</div>
+                </a>
+                <a href="LIEN VOD" target="_blank" class="game-card-square">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/1501750/header.jpg" alt="Lords of the Fallen" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+                    <div class="game-card-overlay"></div>
+                    <div class="game-card-title">Lords of the Fallen</div>
+                </a>
+                <a href="LIEN VOD" target="_blank" class="game-card-square">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/526870/header.jpg" alt="Satisfactory" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+                    <div class="game-card-overlay"></div>
+                    <div class="game-card-title">Satisfactory</div>
+                </a>
+                <a href="LIEN VOD" target="_blank" class="game-card-square">
+                    <img src="LIEN IMAGE" alt="September 14th" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+                    <div class="game-card-overlay"></div>
+                    <div class="game-card-title">September 14th</div>
+                </a>
             </div>
+        </details>
+
+        <!-- ===== 2026 ===== -->
+        <details class="single-category-block year-block" data-year="2026" open>
+            <summary>[<span class="year-mark" aria-hidden="true">&gt;</span>] JEUX JOUÉS EN STREAM EN 2026 <span class="year-count"></span></summary>
             <div class="game-legend"><i aria-hidden="true"></i>rouge = pas encore de vidéo</div>
             
             <div class="game-grid">
@@ -1947,7 +1998,23 @@
                     <div class="game-card-title">Tunic</div>
                 </a>
             </div>
-        </div>
+        </details>
+
+        <!-- ===== 2027 ===== -->
+        <details class="single-category-block year-block" data-year="2027">
+            <summary>[<span class="year-mark" aria-hidden="true">&gt;</span>] JEUX JOUÉS EN STREAM EN 2027 <span class="year-count"></span></summary>
+            <div class="game-legend"><i aria-hidden="true"></i>rouge = pas encore de vidéo</div>
+
+            <div class="game-grid">
+                <!-- MODÈLE : copie ce bloc hors du commentaire pour chaque jeu de 2027
+                <a href="LIEN VOD" target="_blank" class="game-card-square">
+                    <img src="LIEN IMAGE" alt="NOM DU JEU" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+                    <div class="game-card-overlay"></div>
+                    <div class="game-card-title">NOM DU JEU</div>
+                </a>
+                -->
+            </div>
+        </details>
 
         <div class="section-header">&gt; UPCOMING_QUEUE // JEUX À VENIR</div>
 
@@ -2736,6 +2803,18 @@
         c.title = 'Pas encore de vidéo';
     });
 
+    /* ===== JEUX PAR ANNÉE : ouvre l'année en cours (sinon la plus récente) et affiche le nombre de jeux ===== */
+    (function () {
+        const blocks = Array.from(document.querySelectorAll('.year-block'));
+        const now = String(new Date().getFullYear());
+        const current = blocks.find(b => b.dataset.year === now) || blocks[blocks.length - 1];
+        blocks.forEach(b => {
+            b.open = b === current;
+            const n = b.querySelectorAll('.game-card-square').length;
+            b.querySelector('.year-count').textContent = n ? '(' + n + (n > 1 ? ' jeux)' : ' jeu)') : '';
+        });
+    })();
+
     /* ===== RECHERCHE DE JEUX (archives / playlists) ===== */
     (function () {
         const input = document.getElementById('gameSearchInput');
@@ -2794,6 +2873,8 @@
             input.value = g.name;
             close();
             clearGlow();
+            const yearBlock = g.card.closest('.year-block');
+            if (yearBlock) yearBlock.open = true; // déplie l'année du jeu trouvé
             g.card.classList.add('search-hit');
             g.card.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
