@@ -1086,6 +1086,8 @@
         .gd-media #gdBg { object-fit: cover; filter: blur(18px) brightness(0.45); transform: scale(1.15); }
         .gd-media.banner #gdImg { object-fit: cover; }
         .gd-media.banner #gdBg { display: none; }
+        .gd-media.gd-wait.gd-wait { aspect-ratio: 12 / 5; height: auto; }
+        .gd-media.gd-wait #gdImg, .gd-media.gd-wait #gdBg { visibility: hidden; }
         /* animation d'ouverture de la fiche */
         @media (prefers-reduced-motion: no-preference) {
             .game-dialog[open] { animation: gdOpen 0.22s ease-out; }
@@ -1096,7 +1098,7 @@
         }
         @keyframes gdOpen { from { opacity: 0; transform: scale(0.94); } }
         @keyframes gdFade { from { opacity: 0; } }
-        @keyframes gdZoom { from { transform: scale(1.14); } }
+        @keyframes gdZoom { from { transform: scale(1.14); opacity: 0; } 18% { opacity: 1; } }
         @keyframes gdLogoIn { from { opacity: 0; transform: scale(1.35); } }
         @keyframes gdStar { from { opacity: 0; transform: scale(0.3); } }
         .gd-star:nth-child(2) { --n: 1; }
@@ -3134,12 +3136,13 @@
             cur = { key: keyOf(name), name };
             $('gdMedia').classList.toggle('no-img', !hasImg);
             $('gdMedia').classList.remove('banner');
-            ['gdImg', 'gdBg'].forEach(i => { if (hasImg) $(i).src = src; else $(i).removeAttribute('src'); });
+            ['gdImg', 'gdBg'].forEach(i => { if (hasImg && !(i === 'gdImg' && card.dataset.banniere)) $(i).src = src; else $(i).removeAttribute('src'); });
+            $('gdMedia').classList.toggle('gd-wait', !!card.dataset.banniere); // rien à la place de la bannière tant qu'elle charge
             // BANNIÈRE : images/bannieres/nom-du-jeu.webp (1200 x 500). Absente : on garde l'image de la vignette.
             const game = cur, path = card.dataset.banniere || 'images/bannieres/' + cur.key.replace(/_/g, '-') + '.webp', pre = new Image();
             banner = '';
-            pre.onload = () => { if (cur !== game) return; $('gdImg').src = path; $('gdMedia').classList.remove('no-img'); $('gdMedia').classList.add('banner'); };
-            pre.onerror = () => { if (cur === game) { banner = path; paintBanner(); } };
+            pre.onload = () => { if (cur !== game) return; $('gdImg').src = path; $('gdMedia').classList.remove('no-img'); $('gdMedia').classList.add('banner'); $('gdMedia').classList.remove('gd-wait'); };
+            pre.onerror = () => { if (cur === game) { if (hasImg) $('gdImg').src = src; $('gdMedia').classList.remove('gd-wait'); banner = path; paintBanner(); } };
             pre.src = path;
             // LOGO : adresse dans data-logo sur la vignette (se change avec Edit Woman)
             const logo = $('gdLogo'), logoSrc = card.dataset.logo || '';
@@ -3178,6 +3181,8 @@
             card.removeAttribute('href'); card.removeAttribute('target'); // plus aucun lien direct sur la vignette
             card.tabIndex = 0; card.setAttribute('role', 'button'); card.setAttribute('aria-haspopup', 'dialog');
             card.addEventListener('click', () => openGame(card));
+            const early = () => [card.dataset.banniere, card.dataset.logo].forEach(u => { if (u) new Image().src = u; }); // charge la bannière et le logo en avance
+            card.addEventListener('pointerenter', early, { once: true }); card.addEventListener('focus', early, { once: true });
             card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGame(card); } });
         });
     })();
