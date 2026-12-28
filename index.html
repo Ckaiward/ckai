@@ -1086,6 +1086,28 @@
         .gd-media #gdBg { object-fit: cover; filter: blur(18px) brightness(0.45); transform: scale(1.15); }
         .gd-media.banner #gdImg { object-fit: cover; }
         .gd-media.banner #gdBg { display: none; }
+        /* animation d'ouverture de la fiche */
+        @media (prefers-reduced-motion: no-preference) {
+            .game-dialog[open] { animation: gdOpen 0.22s ease-out; }
+            .game-dialog[open]::backdrop { animation: gdFade 0.22s ease-out; }
+            .gd-media.banner #gdImg { animation: gdZoom 1.6s ease-out; }
+            .gd-media.has-logo #gdLogo { animation: gdLogoIn 0.4s 0.15s ease-out backwards; }
+            .gd-intro .gd-star { animation: gdStar 0.22s ease-out backwards; animation-delay: calc(0.35s + var(--n, 0) * 0.04s); }
+        }
+        @keyframes gdOpen { from { opacity: 0; transform: scale(0.94); } }
+        @keyframes gdFade { from { opacity: 0; } }
+        @keyframes gdZoom { from { transform: scale(1.14); } }
+        @keyframes gdLogoIn { from { opacity: 0; transform: scale(1.35); } }
+        @keyframes gdStar { from { opacity: 0; transform: scale(0.3); } }
+        .gd-star:nth-child(2) { --n: 1; }
+        .gd-star:nth-child(3) { --n: 2; }
+        .gd-star:nth-child(4) { --n: 3; }
+        .gd-star:nth-child(5) { --n: 4; }
+        .gd-star:nth-child(6) { --n: 5; }
+        .gd-star:nth-child(7) { --n: 6; }
+        .gd-star:nth-child(8) { --n: 7; }
+        .gd-star:nth-child(9) { --n: 8; }
+        .gd-star:nth-child(10) { --n: 9; }
         /* logo du jeu par-dessus la banniere */
         .gd-media #gdLogo { inset: 0; margin: auto; width: 62%; height: 58%; object-fit: contain; z-index: 1; filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.75)); }
         .gd-media.has-logo::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.3); }
@@ -3131,6 +3153,8 @@
             $('gdNoLink').hidden = !!url;
             say(''); paint();
             dlg.showModal(); dlg.scrollTop = 0;
+            // étoiles une par une, seulement à l'ouverture (pas quand on change la note)
+            dlg.classList.add('gd-intro'); clearTimeout(dlg.introEnd); dlg.introEnd = setTimeout(() => dlg.classList.remove('gd-intro'), 1100);
         }
 
         // Étoiles : aperçu au survol, clic = note, re-clic sur la même note = retirer
