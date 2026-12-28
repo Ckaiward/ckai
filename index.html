@@ -1086,6 +1086,13 @@
         .gd-media #gdBg { object-fit: cover; filter: blur(18px) brightness(0.45); transform: scale(1.15); }
         .gd-media.banner #gdImg { object-fit: cover; }
         .gd-media.banner #gdBg { display: none; }
+        /* logo du jeu par-dessus la banniere */
+        .gd-media #gdLogo { inset: 0; margin: auto; width: 62%; height: 58%; object-fit: contain; z-index: 1; filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.75)); }
+        .gd-media.has-logo::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.3); }
+        .gd-media .gd-close { z-index: 2; }
+        .gd-media.has-logo:not(.banner) #gdImg { display: none; }
+        .gd-media.has-logo.no-img { aspect-ratio: 12 / 5; height: auto; }
+        .gd-media.has-logo.no-img #gdLogo { display: block; }
         .gd-media.no-img { aspect-ratio: auto; height: 56px; }
         .gd-media.no-img img { display: none; }
         .gd-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; background: var(--panel-bg); border: 1px solid var(--border-hard); color: var(--text-main); font-size: 16px; cursor: pointer; }
@@ -1831,30 +1838,30 @@
                     <div class="game-card-title">NOM DU JEU</div>
                 </a>
                 -->
-                <a data-banniere="images/bannieres/hollow-knight-silksong.webp?v=55b0570c.webp" href="https://youtu.be/gvuPJpYmWQM?si=UZRZHi9PC4Qeuk-y" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/hollow-knight-silksong.webp?v=60ca28a3.webp" data-banniere="images/bannieres/hollow-knight-silksong.webp?v=55b0570c.webp" href="https://youtu.be/gvuPJpYmWQM?si=UZRZHi9PC4Qeuk-y" target="_blank" class="game-card-square">
                     <img src="images/jeux/hollow-knight-silksong.webp?v=d7f97c85.webp" alt="Hollow Knight: Silksong" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Hollow Knight: Silksong</div>
                 </a>
-                <a data-banniere="images/bannieres/lies-of-p.webp?v=b55a78a2.webp" href="https://youtu.be/7BBERf0eJbU?si=q4tRw4bq68K2qqrJ" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/lies-of-p.webp?v=aec322b6.webp" data-banniere="images/bannieres/lies-of-p.webp?v=b55a78a2.webp" href="https://youtu.be/7BBERf0eJbU?si=q4tRw4bq68K2qqrJ" target="_blank" class="game-card-square">
                     <img src="images/jeux/lies-of-p.webp?v=fbc9cde9.webp" alt="Lies of P" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Lies of P</div>
                 </a>
-                <a data-banniere="images/bannieres/lords-of-the-fallen.webp?v=c376197c.webp" href="https://youtu.be/vQ8Gi5ri_ok?si=erb0xwJWYFjMCbE1" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/lords-of-the-fallen.webp?v=302dfc52.webp" data-banniere="images/bannieres/lords-of-the-fallen.webp?v=c376197c.webp" href="https://youtu.be/vQ8Gi5ri_ok?si=erb0xwJWYFjMCbE1" target="_blank" class="game-card-square">
                     <img src="images/jeux/lords-of-the-fallen.webp?v=8ceb3bd8.webp" alt="Lords of the Fallen" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Lords of the Fallen</div>
                 </a>
-                <a data-banniere="images/bannieres/satisfactory.webp?v=f0834e0d.webp" href="https://youtu.be/F4JPhQUv3lU?si=2TFtYITQcxxBnl1D" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/satisfactory.webp?v=1cb9ba22.webp" data-banniere="images/bannieres/satisfactory.webp?v=f0834e0d.webp" href="https://youtu.be/F4JPhQUv3lU?si=2TFtYITQcxxBnl1D" target="_blank" class="game-card-square">
                     <img src="images/jeux/satisfactory.webp?v=fd57646c.webp" alt="Satisfactory" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Satisfactory</div>
                 </a>
-                <a data-banniere="images/bannieres/september-14th.webp?v=b65b32c4.webp" href="https://youtu.be/-26EVffDLF4?si=MuT8VJVKBRq8PT4L" target="_blank" class="game-card-square">
-                    <img src="images/jeux/september-14th.webp?v=d8dacca2.webp" alt="September 14th" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+                <a data-logo="images/logos/september-7th.webp?v=7c8ff7b0.webp" data-banniere="images/bannieres/september-14th.webp?v=b65b32c4.webp" href="https://youtu.be/-26EVffDLF4?si=V-SYrrG8QF8NuIr6" target="_blank" class="game-card-square">
+                    <img src="images/jeux/september-14th.webp?v=d8dacca2.webp" alt="September 7th" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
-                    <div class="game-card-title">September 14th</div>
+                    <div class="game-card-title">September 7th</div>
                 </a>
             </div>
         </details>
@@ -1865,168 +1872,168 @@
             <div class="game-legend"><i aria-hidden="true"></i>rouge = pas encore de vidéo</div>
             
             <div class="game-grid">
-                <a data-banniere="images/bannieres/007-first-light.webp?v=7247016a.webp" href="https://www.youtube.com/watch?v=QyPCW9CUkhE&amp;list=PLeaKN15x3GXIFGhljOHJuPhi2ss-bmll-" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/007-first-light.webp?v=2d7dba99.webp" data-banniere="images/bannieres/007-first-light.webp?v=7247016a.webp" href="LIEN VOD" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/JRnBqW36/007-FIRST-LIGHT.jpg" alt="007 FIRST LIGHT" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">007 FIRST LIGHT</div>
                 </a>
-                  <a data-banniere="images/bannieres/amnesia-the-dark-descent.webp?v=0d1d5368.webp" href="https://youtu.be/u_AodT83ZNk?si=T-QupYiZ7tsgDSq2" target="_blank" class="game-card-square">
+                  <a data-logo="images/logos/amnesia-the-dark-descent.webp?v=970cd186.webp" data-banniere="images/bannieres/amnesia-the-dark-descent.webp?v=0d1d5368.webp" href="https://youtu.be/u_AodT83ZNk?si=T-QupYiZ7tsgDSq2" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/ZzyCXNsL/Amnesia-DD.jpg" alt="Amnesia: The Dark Descent" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Amnesia: The Dark Descent</div>
                 </a>
-                <a data-banniere="images/bannieres/crash-bandicoot-n-sane-trilogy.webp?v=347b1160.webp" href="https://youtu.be/-WIiIQtOOoc?si=Ade2EvNE5RkuVjgW" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/crash-bandicoot-n-sane-trilogy.webp?v=f60a6973.webp" data-banniere="images/bannieres/crash-bandicoot-n-sane-trilogy.webp?v=347b1160.webp" href="https://youtu.be/-WIiIQtOOoc?si=tHn7LQpCOi8tbthO" target="_blank" class="game-card-square">
                     <img src="images/jeux/crash-bandicoot-n-sane-trilogy.webp?v=435b13fb.webp" alt="CRASH BANDCO" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Crash Bandicoot N. Sane Trilogy</div>
                 </a>
-                <a data-banniere="images/bannieres/ff7-rebirth.webp?v=e4a7fa94.webp" href="LIEN VOD" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/ff7-rebirth.webp?v=5726478e.webp" data-banniere="images/bannieres/ff7-rebirth.webp?v=e4a7fa94.webp" href="LIEN VOD" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/r2wftb9N/FF7-rebirth.jpg" alt="FF7 Rebirth" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">FF7 Rebirth</div>
                 </a>
-                <a data-banniere="images/bannieres/ff7-remake.webp?v=7cfccb08.webp" href="https://www.youtube.com/watch?v=2IYR3lxbR5A" target="_blank" class="game-card-square">
-                    <img src="https://i.ibb.co/LD4z5tzf/ff7-remake.jpg" alt="FF7 Remake" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+                <a data-logo="images/logos/ff7-remake-intergrade.webp?v=79e6de01.webp" data-banniere="images/bannieres/ff7-remake.webp?v=7cfccb08.webp" href="https://www.youtube.com/watch?v=2IYR3lxbR5A" target="_blank" class="game-card-square">
+                    <img src="https://i.ibb.co/LD4z5tzf/ff7-remake.jpg" alt="FF7 Remake Intergrade" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
-                    <div class="game-card-title">FF7 Remake</div>
+                    <div class="game-card-title">FF7 Remake Intergrade</div>
                 </a>
-                <a data-banniere="images/bannieres/fire-emblem.webp?v=6921e2e1.webp" href="https://www.youtube.com/watch?v=lBpxUooGIhM&amp;list=PLeaKN15x3GXKWbnohpX-aMRaxmSna0LhI" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/fire-emblem.webp?v=cb6c0a7d.webp" data-banniere="images/bannieres/fire-emblem.webp?v=6921e2e1.webp" href="https://www.youtube.com/watch?v=lBpxUooGIhM&amp;list=PLeaKN15x3GXKWbnohpX-aMRaxmSna0LhI" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/zT6BzL61/FIRE-EMBLEM.jpg" alt="FIRE EMBLEM" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">FIRE EMBLEM</div>
                 </a>
-                      <a data-banniere="images/bannieres/gotcha-force.webp?v=56726d49.webp" href="LIEN VOD" target="_blank" class="game-card-square">
+                      <a data-logo="images/logos/gotcha-force.webp?v=8d9ff40f.webp" data-banniere="images/bannieres/gotcha-force.webp?v=56726d49.webp" href="LIEN VOD" target="_blank" class="game-card-square">
                     <img src="images/jeux/gotcha-force.webp?v=5fe5ae99.webp" alt="GOTCHA FORCE" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">GOTCHA FORCE</div>
                 </a>
-                <a data-banniere="images/bannieres/kenshi.webp?v=1ded6c72.webp" href="https://www.youtube.com/watch?v=VrpmlWSg5ZU&amp;list=PLeaKN15x3GXImBy0mLy8d94ocz_sXjGhP" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/kenshi.webp?v=0d5ae7ac.webp" data-banniere="images/bannieres/kenshi.webp?v=1ded6c72.webp" href="https://www.youtube.com/watch?v=VrpmlWSg5ZU&amp;list=PLeaKN15x3GXImBy0mLy8d94ocz_sXjGhP" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/S4VP8P2K/kenshi.jpg" alt="Kenshi" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Kenshi</div>
                 </a>
-                <a data-banniere="images/bannieres/kingdom-come-deliverance.webp?v=a1e6cfc1.webp" href="https://www.youtube.com/watch?v=1Xs7jUmwClA&amp;list=PLeaKN15x3GXLnVahTm5gzuQOK4vmUk1Wn" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/kingdom-come-deliverance.webp?v=c610eefc.webp" data-banniere="images/bannieres/kingdom-come-deliverance.webp?v=a1e6cfc1.webp" href="LIEN VOD" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/nswkHvGR/Kingdom-come-delivrance.jpg" alt="Kingdom Come Deliverance" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Kingdom Come Deliverance</div>
                 </a>
-                  <a data-banniere="images/bannieres/kingdom-hearts-i-final-mix.webp?v=bae9c4c8.webp" href="https://youtu.be/m4z0O6Z4bXg?si=BeB2IH81sqQZQGE9" target="_blank" class="game-card-square">
+                  <a data-logo="images/logos/kingdom-hearts-i-final-mix.webp?v=49bcf979.webp" data-banniere="images/bannieres/kingdom-hearts-i-final-mix.webp?v=bae9c4c8.webp" href="https://youtu.be/m4z0O6Z4bXg?si=BeB2IH81sqQZQGE9" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/Ldn8tP4r/KH-FINAL-MIX.jpg" alt="Kingdom Hearts I Final Mix" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Kingdom Hearts I Final Mix</div>
                 </a>
-                  <a href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
+                  <a data-logo="images/logos/kingdom-hearts-re-chain-of-memories.webp?v=386ba1fa.webp" href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/chCffCMs/KH-COM.jpg" alt="Kingdom Hearts Re: Chain of Memories" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Kingdom Hearts Re: Chain of Memories</div>
                 </a>
-                  <a href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
+                  <a data-logo="images/logos/kingdom-hearts-ii-final-mix.webp?v=dd0be6d2.webp" href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/1GzJ6JpG/KH-2.jpg" alt="Kingdom Hearts II Final Mix" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Kingdom Hearts II Final Mix</div>
                 </a>
-                  <a href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
+                  <a data-logo="images/logos/kingdom-hearts-358-2-days.webp?v=7a0e3b34.webp" href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/9kVHyjN4/KH-358-d.jpg" alt="Kingdom Hearts 358/2 Days" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Kingdom Hearts 358/2 Days</div>
                 </a>
-                  <a href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
+                  <a data-logo="images/logos/kingdom-hearts-birth-by-sleep.webp?v=d46d8e07.webp" href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/GfQL9YB8/KH-BBS.jpg" alt="Kingdom Hearts Birth by Sleep" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Kingdom Hearts Birth by Sleep</div>
                 </a>
-                <a href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/kingdom-hearts-re-coded.webp?v=c1b9e731.webp" href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/cXZ7GQHW/kh-recoded.jpg" alt="Kingdom Hearts Re:Coded" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Kingdom Hearts Re:Coded</div>
                 </a>
-                <a href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/kingdom-hearts-dream-drop-distance-hd.webp?v=a42e0563.webp" href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/p63W61mg/KH-3D.jpg" alt="Kingdom Hearts Dream Drop Distance HD" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Kingdom Hearts Dream Drop Distance HD</div>
                 </a>
-                 <a href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
+                 <a data-logo="images/logos/kingdom-hearts-x-back-cover.webp?v=b54d2e8b.webp" href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/qLq410j3/KH-BACK-X.jpg" alt="Kingdom Hearts X Back Cover" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Kingdom Hearts X Back Cover</div>
                 </a>
-                 <a href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
+                 <a data-logo="images/logos/kingdom-hearts-iii-re-mind.webp?v=a19e1e82.webp" href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/8grp8h9W/KH-3.jpg" alt="Kingdom Hearts III + RE Mind" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Kingdom Hearts III + RE Mind</div>
                 </a>
-                <a href="https://www.youtube.com/watch?v=UBzpaYjw2og&amp;list=PLeaKN15x3GXK1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/max-payne-3.webp?v=3a2a44e1.webp" href="https://www.youtube.com/watch?v=UBzpaYjw2og&amp;list=PLeaKN15x3GXK1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/PvqTCqff/MAX-PAYNE-3.jpg" alt="MAX PAYNE 3" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">MAX PAYNE 3</div>
                 </a>
-                   <a href="LIEN VOD" target="_blank" class="game-card-square">
+                   <a data-logo="images/logos/metal-gear-solid.webp?v=c16eb23e.webp" href="LIEN VOD" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/whgQbGqw/MGS-1.jpg" alt="METAL GEAR SOLID" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">METAL GEAR SOLID</div>
                 </a>
-                   <a href="LIEN VOD" target="_blank" class="game-card-square">
+                   <a data-logo="images/logos/metal-gear-solid-2-sons-of-liberty.webp?v=490ae20d.webp" href="LIEN VOD" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/xShrLMtB/MGS-2.jpg" alt="METAL GEAR SOLID 2: SONS OF LIBERTY" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">METAL GEAR SOLID 2: SONS OF LIBERTY</div>
                 </a>
-                   <a href="LIEN VOD" target="_blank" class="game-card-square">
+                   <a data-logo="images/logos/metal-gear-solid-3-snake-eater.webp?v=a2712da8.webp" href="LIEN VOD" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/4wpZgpBR/MGS-3.jpg" alt="METAL GEAR SOLID 3: SNAKE EATER" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">METAL GEAR SOLID 3: SNAKE EATER</div>
                 </a>
-                <a href="https://www.youtube.com/watch?v=bZzgE8-mixc&amp;list=PLNcyDCaofkHY" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/minit.webp?v=f6c5d8cd.webp" href="https://www.youtube.com/watch?v=bZzgE8-mixc&amp;list=PLNcyDCaofkHY" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/Y4KG5C6Q/minnit.jpg" alt="Minit" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Minit</div>
                 </a>
-                  <a href="LIEN VIDEO MH TRI" target="_blank" class="game-card-square">
+                  <a data-logo="images/logos/monster-hunter-tri.webp?v=3081cc91.webp" href="LIEN VIDEO MH TRI" target="_blank" class="game-card-square">
                     <img src="MH TRI IMAGE LIEN" alt="mh tri" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">MONSTER HUNTER TRI</div>
                 </a>
-                <a href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/morrowind.webp?v=fc9e31c4.webp" href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/JRky9Wfw/morrowind.jpg" alt="Morrowind" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Morrowind</div>
                 </a>
-                <a href="https://www.youtube.com/watch?v=C0VcqE2K75A&amp;list=PLeaKN15x3GXIRhsxDX5KTs-LqiQNp7y8O" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/mouse-pi-for-hire.webp?v=3d0a4f7f.webp" href="https://www.youtube.com/watch?v=C0VcqE2K75A&amp;list=PLeaKN15x3GXIRhsxDX5KTs-LqiQNp7y8O" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/gMZjdPX2/MOUSE-PI-FOR-HIRE.jpg" alt="MOUSE PI FOR HIRE" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">MOUSE PI FOR HIRE</div>
                 </a>
-                    <a href="LIEN DE LA PLAYLIST" target="_blank" class="game-card-square">
+                    <a data-logo="images/logos/p-t.webp?v=258bc5f8.webp" href="LIEN DE LA PLAYLIST" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/5gPckPWB/PT.jpg" alt="P. T." class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">P. T.</div>
                 </a>
-                   <a href="LIEN VOD" target="_blank" class="game-card-square goty">
+                   <a data-logo="images/logos/queen-s-domain.webp?v=c28f24a0.webp" href="LIEN VOD" target="_blank" class="game-card-square goty">
                     <img src="https://i.ibb.co/dwjgTxgv/QUUEN-DOMAIN.jpg" alt="QUEEN'S DOMAIN" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <span class="goty-badge" title="Game Of The Year">GOTY</span>
                     <div class="game-card-title">QUEEN'S DOMAIN</div>
                 </a>
-                <a href="https://www.youtube.com/watch?v=CyQYS8oNcXw&amp;list=PLeaKN15x3GXItlfhnhL0t3HJg1NPZIqKa" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/replaced.webp?v=a9b46100.webp" href="https://www.youtube.com/watch?v=CyQYS8oNcXw&amp;list=PLeaKN15x3GXItlfhnhL0t3HJg1NPZIqKa" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/7dkm2gGP/replaced.jpg" alt="Replaced" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Replaced</div>
                 </a>
-                <a href="https://www.youtube.com/watch?v=hyyNmbsxJPE&amp;list=PLeaKN15x3GXLBVUOM96o1HqXpC1B_RXhd" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/shadow-man.webp?v=30f35c5a.webp" href="https://www.youtube.com/watch?v=hyyNmbsxJPE&amp;list=PLeaKN15x3GXLBVUOM96o1HqXpC1B_RXhd" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/VpLDfXCP/shadow-man.jpg" alt="Shadow Man" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Shadow Man</div>
                 </a>
-                <a href="https://www.youtube.com/watch?v=5TmXx08-Ju8&amp;list=PLeaKN15x3GXIDWmIa4stA_5YMlnwAHfO0" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/sol-cesto.webp?v=1a5f8ddc.webp" href="https://www.youtube.com/watch?v=5TmXx08-Ju8&amp;list=PLeaKN15x3GXIDWmIa4stA_5YMlnwAHfO0" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/ym0phSGC/sol-cesto.jpg" alt="Sol Cesto" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Sol Cesto</div>
                 </a>
-                <a href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/splinter-cell-chaos-theory.webp?v=cc25f21b.webp" href="https://www.youtube.com/watch?v=R2T6B8L6C8w&amp;list=PLeaKN15x3GXKN1-jKvTsEr_XiCvuxUEC9y" target="_blank" class="game-card-square">
                     <img src="https://cdn.akamai.steamstatic.com/steam/apps/13570/header.jpg" alt="Splinter Cell Chaos Theory" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Splinter Cell Chaos Theory</div>
                 </a>
-                <a href="https://www.youtube.com/watch?v=47lZhJA_1Hg&amp;list=PLJjQWj1aVnf0" target="_blank" class="game-card-square">
+                <a data-logo="images/logos/tunic.webp?v=415d05ea.webp" href="https://www.youtube.com/watch?v=47lZhJA_1Hg&amp;list=PLJjQWj1aVnf0" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/LdszVfKr/tunic.jpg" alt="Tunic" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Tunic</div>
@@ -3025,6 +3032,7 @@
     <div class="gd-media" id="gdMedia">
         <img id="gdBg" alt="" aria-hidden="true" referrerpolicy="no-referrer">
         <img id="gdImg" alt="" referrerpolicy="no-referrer">
+        <img id="gdLogo" alt="" hidden>
         <button type="button" class="gd-close" id="gdClose" aria-label="Fermer">✕</button>
     </div>
     <div class="gd-body">
@@ -3111,6 +3119,11 @@
             pre.onload = () => { if (cur !== game) return; $('gdImg').src = path; $('gdMedia').classList.remove('no-img'); $('gdMedia').classList.add('banner'); };
             pre.onerror = () => { if (cur === game) { banner = path; paintBanner(); } };
             pre.src = path;
+            // LOGO : adresse dans data-logo sur la vignette (se change avec Edit Woman)
+            const logo = $('gdLogo'), logoSrc = card.dataset.logo || '';
+            logo.hidden = true; logo.removeAttribute('src'); $('gdMedia').classList.remove('has-logo');
+            logo.onload = () => { if (cur !== game) return; logo.hidden = false; $('gdMedia').classList.add('has-logo'); };
+            if (logoSrc) logo.src = logoSrc;
             $('gdTitle').textContent = name;
             $('gdMeta').innerHTML = (block ? 'Joué en stream en ' + block.dataset.year : '') + (card.classList.contains('goty') ? ' · <b>GOTY</b>' : '');
             $('gdLink').style.display = url ? '' : 'none';
