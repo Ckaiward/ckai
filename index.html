@@ -1022,7 +1022,7 @@
             50% { box-shadow: 0 0 28px 8px rgba(0, 255, 102, 0.95); }
         }
 
-        /* ===== JEU SANS VIDÉO : contour rouge automatique tant que le lien ne commence pas par http ===== */
+        /* ===== JEU ABANDONNÉ (data-drop) : carré rouge, se règle avec le bouton DROP d'Edit Woman ===== */
         .game-card-square { cursor: pointer; }
         .game-card-square:focus-visible { outline: 2px solid var(--accent-glitch); outline-offset: 3px; }
         .game-legend { display: flex; align-items: center; gap: 7px; margin-top: 4px; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--text-muted); }
@@ -1052,7 +1052,8 @@
             0%, 60% { left: -60%; }
             100% { left: 130%; }
         }
-        .game-card-square:not([href^="http"]):not([data-video]), .game-card-square:not([href^="http"]):not([data-video]):hover { border-color: color-mix(in srgb, var(--accent-alert) 70%, transparent); }
+        .game-card-square[data-drop], .game-card-square[data-drop]:hover { border: 2px solid var(--accent-alert); box-shadow: 0 0 12px color-mix(in srgb, var(--accent-alert) 45%, transparent); }
+        .year-block:not(:has([data-drop])) .game-legend { display: none; }
         .goty-badge {
             position: absolute;
             top: 8px; right: 8px;
@@ -1141,6 +1142,11 @@
         .gd-avis { background: var(--form-bg); border: 1px solid var(--border-hard); padding: 14px; }
         .gd-avis h3 { font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--accent-glitch); margin-bottom: 6px; }
         .gd-avis p { white-space: pre-line; overflow-wrap: anywhere; }
+        .gd-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+        .gd-head > div:first-child { flex: 1 1 260px; min-width: 0; }
+        .gd-head .gd-none { flex: 0 1 210px; }
+        .gd-meta .gd-drop { color: var(--accent-alert); }
+        @media (max-width: 560px) { .gd-head .gd-link, .gd-head .gd-none { flex: 1 1 100%; } }
         .gd-link { display: block; text-align: center; padding: 12px 16px; border: 1px solid var(--accent-glitch); color: var(--accent-glitch); font-family: 'Share Tech Mono', monospace; font-weight: bold; text-decoration: none; }
         .gd-link:hover, .gd-link:focus-visible { background: var(--accent-glitch); color: var(--bg-dark); }
 
@@ -1852,7 +1858,7 @@
         <!-- ===== 2025 ===== -->
         <details class="single-category-block year-block" data-year="2025">
             <summary>[<span class="year-mark" aria-hidden="true">&gt;</span>] JEUX JOUÉS EN STREAM EN 2025 <span class="year-count"></span></summary>
-            <div class="game-legend"><i aria-hidden="true"></i>rouge = pas encore de vidéo</div>
+            <div class="game-legend"><i aria-hidden="true"></i>rouge = jeu abandonné (DROP)</div>
 
             <div class="game-grid">
                 <!-- MODÈLE : copie ce bloc hors du commentaire pour chaque jeu de 2025
@@ -1872,7 +1878,7 @@
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Lies of P</div>
                 </a>
-                <a data-logo="images/logos/lords-of-the-fallen.webp?v=302dfc52.webp" data-banniere="images/bannieres/lords-of-the-fallen.webp?v=c376197c.webp" href="https://youtu.be/vQ8Gi5ri_ok?si=erb0xwJWYFjMCbE1" target="_blank" class="game-card-square">
+                <a data-drop="1" data-logo="images/logos/lords-of-the-fallen.webp?v=302dfc52.webp" data-banniere="images/bannieres/lords-of-the-fallen.webp?v=c376197c.webp" href="https://youtu.be/vQ8Gi5ri_ok?si=erb0xwJWYFjMCbE1" target="_blank" class="game-card-square">
                     <img src="images/jeux/lords-of-the-fallen.webp?v=8ceb3bd8.webp" alt="Lords of the Fallen" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Lords of the Fallen</div>
@@ -1893,7 +1899,7 @@
         <!-- ===== 2026 ===== -->
         <details class="single-category-block year-block" data-year="2026" open>
             <summary>[<span class="year-mark" aria-hidden="true">&gt;</span>] JEUX JOUÉS EN STREAM EN 2026 <span class="year-count"></span></summary>
-            <div class="game-legend"><i aria-hidden="true"></i>rouge = pas encore de vidéo</div>
+            <div class="game-legend"><i aria-hidden="true"></i>rouge = jeu abandonné (DROP)</div>
             
             <div class="game-grid">
                 <a data-logo="images/logos/007-first-light.webp?v=2d7dba99.webp" data-banniere="images/bannieres/007-first-light.webp?v=7247016a.webp" href="LIEN VOD" target="_blank" class="game-card-square">
@@ -1931,12 +1937,12 @@
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">GOTCHA FORCE</div>
                 </a>
-                <a data-logo="images/logos/kenshi.webp?v=0d5ae7ac.webp" data-banniere="images/bannieres/kenshi.webp?v=1ded6c72.webp" href="https://www.youtube.com/watch?v=VrpmlWSg5ZU&amp;list=PLeaKN15x3GXImBy0mLy8d94ocz_sXjGhP" target="_blank" class="game-card-square">
+                <a data-drop="1" data-logo="images/logos/kenshi.webp?v=0d5ae7ac.webp" data-banniere="images/bannieres/kenshi.webp?v=1ded6c72.webp" href="https://www.youtube.com/watch?v=VrpmlWSg5ZU&amp;list=PLeaKN15x3GXImBy0mLy8d94ocz_sXjGhP" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/S4VP8P2K/kenshi.jpg" alt="Kenshi" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Kenshi</div>
                 </a>
-                <a data-logo="images/logos/kingdom-come-deliverance.webp?v=c610eefc.webp" data-banniere="images/bannieres/kingdom-come-deliverance.webp?v=a1e6cfc1.webp" href="LIEN VOD" target="_blank" class="game-card-square">
+                <a data-drop="1" data-logo="images/logos/kingdom-come-deliverance.webp?v=c610eefc.webp" data-banniere="images/bannieres/kingdom-come-deliverance.webp?v=a1e6cfc1.webp" href="LIEN VOD" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/nswkHvGR/Kingdom-come-delivrance.jpg" alt="Kingdom Come Deliverance" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Kingdom Come Deliverance</div>
@@ -2042,7 +2048,7 @@
                     <span class="goty-badge" title="Game Of The Year">GOTY</span>
                     <div class="game-card-title">QUEEN'S DOMAIN</div>
                 </a>
-                <a data-banniere="images/bannieres/replaced.webp?v=c6c24e26.webp" data-logo="images/logos/replaced.webp?v=a9b46100.webp" href="LIEN VOD" target="_blank" class="game-card-square">
+                <a data-drop="1" data-banniere="images/bannieres/replaced.webp?v=c6c24e26.webp" data-logo="images/logos/replaced.webp?v=a9b46100.webp" href="LIEN VOD" target="_blank" class="game-card-square">
                     <img src="https://i.ibb.co/7dkm2gGP/replaced.jpg" alt="Replaced" class="game-card-bg" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
                     <div class="game-card-overlay"></div>
                     <div class="game-card-title">Replaced</div>
@@ -2073,7 +2079,7 @@
         <!-- ===== 2027 ===== -->
         <details class="single-category-block year-block" data-year="2027">
             <summary>[<span class="year-mark" aria-hidden="true">&gt;</span>] JEUX JOUÉS EN STREAM EN 2027 <span class="year-count"></span></summary>
-            <div class="game-legend"><i aria-hidden="true"></i>rouge = pas encore de vidéo</div>
+            <div class="game-legend"><i aria-hidden="true"></i>rouge = jeu abandonné (DROP)</div>
 
             <div class="game-grid">
                 <!-- MODÈLE : copie ce bloc hors du commentaire pour chaque jeu de 2027
@@ -3065,9 +3071,13 @@
         <button type="button" class="gd-close" id="gdClose" aria-label="Fermer">✕</button>
     </div>
     <div class="gd-body">
-        <div>
-            <h2 class="gd-title" id="gdTitle"></h2>
-            <div class="gd-meta" id="gdMeta"></div>
+        <div class="gd-head">
+            <div>
+                <h2 class="gd-title" id="gdTitle"></h2>
+                <div class="gd-meta" id="gdMeta"></div>
+            </div>
+            <a class="gd-link" id="gdLink" target="_blank" rel="noopener">&gt; VOIR LE LET'S PLAY</a>
+            <div class="gd-none" id="gdNoLink">PAS ENCORE DE VIDÉO DISPO (mais ça arrive !)</div>
         </div>
         <div class="gd-note" id="gdNote"></div>
         <div class="gd-avis"><h3>&gt; MON AVIS</h3><p id="gdAvis"></p>
@@ -3078,8 +3088,6 @@
         </div>
         <div class="gd-none" id="gdBanInfo" hidden></div>
         <div class="gd-msg" id="gdMsg" role="status" aria-live="polite"></div>
-        <a class="gd-link" id="gdLink" target="_blank" rel="noopener">&gt; VOIR LE LET'S PLAY</a>
-        <div class="gd-none" id="gdNoLink">PAS ENCORE DE VIDÉO DISPO (mais ça arrive !)</div>
     </div>
 </dialog>
 
@@ -3155,7 +3163,7 @@
             logo.onload = () => { if (cur !== game) return; logo.hidden = false; $('gdMedia').classList.add('has-logo'); };
             if (logoSrc) logo.src = logoSrc;
             $('gdTitle').textContent = name;
-            $('gdMeta').innerHTML = (block ? 'Joué en stream en ' + block.dataset.year : '') + (card.classList.contains('goty') ? ' · <b>GOTY</b>' : '');
+            $('gdMeta').innerHTML = (block ? 'Joué en stream en ' + block.dataset.year : '') + (card.classList.contains('goty') ? ' · <b>GOTY</b>' : '') + (card.hasAttribute('data-drop') ? ' · <b class="gd-drop">DROP</b>' : '');
             $('gdLink').style.display = url ? '' : 'none';
             if (url) $('gdLink').href = url; else $('gdLink').removeAttribute('href');
             $('gdNoLink').hidden = !!url;
@@ -3184,6 +3192,7 @@
             const url = card.getAttribute('href') || '';
             if (/^https?:/.test(url)) card.dataset.video = url;
             card.removeAttribute('href'); card.removeAttribute('target'); // plus aucun lien direct sur la vignette
+            if (card.hasAttribute('data-drop')) card.title = 'Jeu abandonné (DROP)';
             card.tabIndex = 0; card.setAttribute('role', 'button'); card.setAttribute('aria-haspopup', 'dialog');
             card.addEventListener('click', () => openGame(card));
             const early = () => [card.dataset.banniere, card.dataset.logo].forEach(u => { if (u) new Image().src = u; }); // charge la bannière et le logo en avance
