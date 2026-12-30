@@ -1586,6 +1586,7 @@
         <div class="header-left">
             <a href="#" class="brand">CKAI</a>
             <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Changer le thème">🌙</button>
+            <div class="nt-wrap"><button type="button" class="theme-toggle-btn nt-bell" id="ntBell" title="Notifications" aria-label="Notifications" aria-expanded="false" aria-controls="ntPanel" hidden>🔔<span class="nt-count" id="ntCount"></span></button><div class="nt-panel" id="ntPanel" hidden></div></div>
         </div>
         
         <nav class="nav-tabs">
@@ -3200,6 +3201,89 @@
             card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGame(card); } });
         });
     })();
+</script>
+<!-- NOTIFICATIONS DES MEMBRES : la liste se remplit avec Edit Woman -->
+<style>
+    .nt-wrap { position: relative; }
+    .nt-bell { position: relative; }
+    .nt-bell[hidden], .nt-panel[hidden] { display: none; }
+    .nt-count { position: absolute; top: -7px; right: -7px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--accent-alert); color: #fff; font: bold 11px/18px 'Share Tech Mono', monospace; text-align: center; }
+    .nt-count:empty { display: none; }
+    .nt-panel { position: absolute; top: calc(100% + 8px); left: 0; width: min(340px, calc(100vw - 32px)); max-height: min(70vh, 460px); overflow-y: auto; background: var(--panel-bg); border: 1px solid var(--accent-glitch); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); z-index: 1100; }
+    .nt-panel h2 { margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--border-hard); font: bold 13px 'Share Tech Mono', monospace; color: var(--accent-glitch); }
+    .nt-panel > p { margin: 0; padding: 16px 14px; color: var(--text-muted); font-size: 14px; }
+    .nt-item { display: block; width: 100%; padding: 11px 14px; background: transparent; border: 0; border-bottom: 1px solid var(--border-hard); color: var(--text-main); text-align: left; font: 14px/1.4 'Inter', sans-serif; cursor: pointer; overflow-wrap: anywhere; }
+    .nt-item:last-child { border-bottom: 0; }
+    .nt-item:hover, .nt-item:focus-visible { background: var(--card-hover); }
+    .nt-item:focus-visible, .nt-x:focus-visible { outline: 2px solid var(--accent-glitch); outline-offset: -2px; }
+    .nt-item small { display: block; margin-bottom: 2px; color: var(--text-muted); font: 12px 'Share Tech Mono', monospace; }
+    .nt-item.new small { color: var(--accent-glitch); }
+    .nt-item.new small::before { content: "● "; }
+    .nt-item.still { cursor: default; }
+    #ntPop { position: fixed; top: 96px; right: 20px; z-index: 1500; display: grid; gap: 10px; width: min(330px, calc(100vw - 24px)); }
+    .nt-pop { position: relative; background: var(--panel-bg); border: 1px solid var(--accent-glitch); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+    .nt-pop .nt-item { padding-right: 44px; border: 0; }
+    .nt-x { position: absolute; top: 4px; right: 4px; width: 34px; height: 34px; background: transparent; border: 0; color: var(--text-muted); font-size: 14px; cursor: pointer; }
+    .nt-x:hover { color: var(--accent-alert); }
+    @media (prefers-reduced-motion: no-preference) { .nt-pop { animation: ntIn 0.3s ease-out backwards; } }
+    @keyframes ntIn { from { opacity: 0; transform: translateX(40px); } }
+    @media (max-width: 600px) { #ntPop { top: auto; bottom: 76px; right: 12px; } }
+</style>
+<div id="ntPop" role="status" aria-live="polite"></div>
+<script type="application/json" id="ntData">[
+{"ts":1798657800294,"t":"info","x":"Test"}
+]</script>
+<script type="module">
+/* Cloche et bulles : seulement pour les membres connectés. Ce qui est déjà lu est retenu sur l'appareil. */
+import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+const $ = id => document.getElementById(id), bell = $('ntBell'), panel = $('ntPanel'), pop = $('ntPop');
+let news = [], key = '', mem = { seen: 0, pop: 0 };
+try { news = JSON.parse($('ntData').textContent).sort((a, b) => b.ts - a.ts); } catch (e) {}
+const save = () => { try { localStorage.setItem(key, JSON.stringify(mem)); } catch (e) {} };
+const when = ts => { const day = t => new Date(t).setHours(0, 0, 0, 0), n = Math.round((day(Date.now()) - day(ts)) / 864e5); return n < 1 ? "aujourd'hui" : n === 1 ? 'hier' : 'le ' + new Date(ts).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }); };
+const LABEL = { jeu: 'NOUVEAU JEU', video: "NOUVEAU LET'S PLAY", info: 'ANNONCE' };
+const cardOf = name => [...document.querySelectorAll('.game-grid .game-card-square')].find(c => c.querySelector('.game-card-title').textContent.trim() === name);
+function go(n) {
+    if (n.g) {
+        const c = cardOf(n.g); if (!c) return;
+        openTab('twitch', $('liveTabBtn')); const b = c.closest('details'); if (b) b.open = true; c.click();
+    } else if (/^https?:\/\//.test(n.u || '')) window.open(n.u, '_blank', 'noopener');
+}
+function item(n, done) {
+    const can = n.g ? cardOf(n.g) : n.u, e = document.createElement(can ? 'button' : 'div'), s = document.createElement('small');
+    e.className = 'nt-item' + (n.ts > mem.seen ? ' new' : '') + (can ? '' : ' still'); if (can) { e.type = 'button'; e.onclick = () => { done(); go(n); }; }
+    s.textContent = (LABEL[n.t] || LABEL.info) + ' · ' + when(n.ts); e.append(s, n.x); return e;
+}
+function count() { const k = news.filter(n => n.ts > mem.seen).length; $('ntCount').textContent = k ? (k > 9 ? '9+' : k) : ''; bell.setAttribute('aria-label', k ? 'Notifications : ' + k + ' non lue' + (k > 1 ? 's' : '') : 'Notifications'); }
+function close() { panel.hidden = true; bell.setAttribute('aria-expanded', 'false'); }
+function open() {
+    const h = document.createElement('h2'); h.textContent = '> NOTIFICATIONS'; panel.replaceChildren(h);
+    if (news.length) news.forEach(n => panel.append(item(n, close))); else { const p = document.createElement('p'); p.textContent = "Rien de nouveau pour l'instant."; panel.append(p); }
+    panel.hidden = false; panel.style.left = '0px'; panel.style.left = Math.min(0, document.documentElement.clientWidth - 12 - panel.getBoundingClientRect().right) + 'px'; bell.setAttribute('aria-expanded', 'true'); pop.replaceChildren();
+    if (news[0]) { mem.seen = Math.max(mem.seen, news[0].ts); mem.pop = mem.seen; save(); } count();
+}
+bell.onclick = () => panel.hidden ? open() : close();
+document.addEventListener('click', e => { if (!panel.hidden && !e.target.closest('.nt-wrap')) close(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { close(); bell.focus(); } });
+function bubbles() { // chaque nouveauté n'apparaît en bulle qu'une seule fois
+    const fresh = news.filter(n => n.ts > mem.seen && n.ts > mem.pop); if (!fresh.length) return;
+    mem.pop = fresh[0].ts; save();
+    const add = (el, i) => { const b = document.createElement('div'), x = document.createElement('button'); b.className = 'nt-pop'; b.style.animationDelay = i * 0.15 + 's'; x.className = 'nt-x'; x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Fermer'); x.onclick = () => b.remove(); b.append(el, x); pop.append(b);
+        let t; const run = () => { t = setTimeout(() => b.remove(), 9000 + i * 600); }; b.onpointerenter = b.onfocusin = () => clearTimeout(t); b.onpointerleave = b.onfocusout = run; run(); };
+    const max = fresh.length > 3 ? 2 : 3;
+    fresh.slice(0, max).forEach((n, i) => add(item(n, () => pop.replaceChildren()), i));
+    if (fresh.length > 3) { const e = document.createElement('button'); e.type = 'button'; e.className = 'nt-item'; e.textContent = '+ ' + (fresh.length - 2) + ' autres nouveautés'; e.onclick = ev => { ev.stopPropagation(); open(); bell.focus(); }; add(e, 2); }
+}
+try {
+    onAuthStateChanged(getAuth(getApp()), u => {
+        pop.replaceChildren(); close(); bell.hidden = !u; if (!u) return;
+        key = 'ckai-news-' + u.uid; mem = { seen: Date.now() - 7 * 864e5, pop: 0 }; // première visite : seulement la dernière semaine
+        try { mem = Object.assign(mem, JSON.parse(localStorage.getItem(key) || '{}')); } catch (e) {}
+        if (!localStorage.getItem(key)) save();
+        count(); bubbles();
+    });
+} catch (e) {}
 </script>
 <script type="module">
 /* Notes et avis des jeux (Firestore : document gameReviews/all, écriture réservée au compte admin) */
